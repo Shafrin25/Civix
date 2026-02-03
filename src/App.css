@@ -1,0 +1,50 @@
+:root[data-theme="light"] {
+  --bg-primary: #f5f7fa;
+  --bg-secondary: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #666666;
+  --border-color: #e0e0e0;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --card-bg: #ffffff;
+  --input-bg: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --bg-primary: #1a1a2e;
+  --bg-secondary: #16213e;
+  --text-primary: #ffffff;
+  --text-secondary: #b8b8b8;
+  --border-color: #2d3748;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  --card-bg: #16213e;
+  --input-bg: #0f1419;
+}
+
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.app {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.content {
+  min-height: calc(100vh - 70px);
+  background: var(--bg-primary);
+  transition: margin-left 0.3s ease;
+}
+
+/* Add left margin only when user is logged in and not on auth pages */
+body:has(.sidebar) .content {
+  margin-left: 280px;
+  margin-top: 70px;
+}
+
+/* No margin for landing and auth pages */
+.content:has(.landing),
+.content:has(.auth-container) {
+  margin-left: 0 !important;
+  margin-top: 0 !important;
+}
+
